@@ -57,9 +57,9 @@ Cette étude quasi-expérimentale examine dans quelle mesure **l'anonymat** et l
 
 ## 📂 Structure du Repository
 
-* `data/` : Données brutes au format CSV (`RESULTAT_COMBINATION.csv`, N = 60).
-* `Script/` : Script R complet (nettoyage, encodage, tests d'hypothèses, tailles d'effet).
-* `Rapport_complet.pdf` : Rapport détaillant le cadre théorique, la méthodologie et la discussion.
+* `data/` : Données au format CSV (`RESULTAT_COMBINATION.csv`, N = 60) et figures exploratoires (PNG).
+* `script/` : Scripts R (nettoyage, encodage, tests d'hypothèses, tailles d'effet).
+* `doc/` : Rapport complet (PDF) détaillant le cadre théorique, la méthodologie et la discussion.
 
 ---
 
