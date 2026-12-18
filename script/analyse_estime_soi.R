@@ -18,8 +18,11 @@ library(effsize)
 # ────────────────────────────────────────────────
 # 2. Importation et renommage des colonnes
 # ────────────────────────────────────────────────
-# Le script s'exécute depuis la racine du dépôt (dossier contenant data/)
-data <- read.csv("data/RESULTAT_COMBINATION.csv")
+# Le script s'exécute depuis la racine du dépôt (dossier contenant data/).
+# Les données réelles ne sont pas publiées (confidentialité des participants) :
+# data/donnees_simulees.csv a la même structure mais des valeurs aléatoires,
+# les résultats obtenus diffèrent donc de ceux du rapport.
+data <- read.csv("data/donnees_simulees.csv")
 
 noms_nets <- c(
   "condition",

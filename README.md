@@ -1,72 +1,73 @@
-# 🧠 Effet de l'Estime de Soi et de l'Anonymat sur la Désirabilité Sociale
+# Anonymat, estime de soi et désirabilité sociale
 
-![Méthode](https://img.shields.io/badge/Méthode-Quasi--Expérimentale-blueviolet) ![Stats](https://img.shields.io/badge/Stats-Test_t_de_Student-blue) ![Échelle](https://img.shields.io/badge/Échelle-Marlowe--Crowne_&_Rosenberg-red) ![Traitement](https://img.shields.io/badge/Traitement-R-green)
+![R](https://img.shields.io/badge/R-analyse-276DC3?logo=r&logoColor=white)
+![N](https://img.shields.io/badge/N-60-555)
+![Projet](https://img.shields.io/badge/L2_Psychologie-2025--2026-555)
 
-## 📌 Présentation du Projet
+Les étudiants répondent-ils de manière moins « socialement désirable » quand leurs réponses sont anonymes ? Et cet effet dépend-il de leur estime de soi ?
 
-Cette étude quasi-expérimentale examine dans quelle mesure **l'anonymat** et le **niveau d'estime de soi** influencent la tendance des étudiants à répondre de manière socialement désirable (hétéroduperie) lors de questionnaires d'auto-évaluation.
+<p align="center">
+  <img src="figures/interaction_anonymat_estime.png" width="680" alt="Score moyen de désirabilité sociale selon la condition (identifié vs anonyme) et le niveau d'estime de soi">
+</p>
 
-**Résultat majeur :** Aucune des trois hypothèses n'a atteint le seuil de significativité statistique. Toutefois, l'anonymat présente un **effet pratique modéré** ($d = -0{,}46$), et une interaction inattendue a été détectée : l'anonymat réduit davantage la désirabilité sociale chez les individus à **haute estime de soi**, à l'inverse de la prédiction initiale.
+**En bref.** Les scores sont plus bas en condition anonyme (d = −0,46), mais la différence n'est pas significative avec 60 participants (p = .08). L'estime de soi n'a pas d'effet (d = 0,03).
 
----
+> Projet de L2 Psychologie (UE *Initiation à la démarche de recherche – Méthodes*, Université de Bordeaux), réalisé en groupe de cinq. J'ai mené l'analyse sous R et rédigé le rapport. Note : 15/20.
 
-## 🚀 Objectifs de la Recherche
+## Méthodes
 
-* **H1 :** L'anonymat réduit la tendance des étudiants à répondre de manière socialement désirable.
-* **H2 :** Une estime de soi élevée diminue la désirabilité sociale.
-* **H3 :** L'effet réducteur de l'anonymat est plus marqué chez les étudiants à **faible** estime de soi (hypothèse infirmée — l'effet est en réalité plus fort chez les étudiants à **haute** estime de soi).
+| | |
+|---|---|
+| **Plan** | Quasi-expérimental 2 × 2 inter-sujets |
+| **Participants** | 60 étudiants, recrutement par convenance ; âge moyen 20,2 ans (ÉT 1,9) ; 65 % de femmes |
+| **Anonymat** (provoquée) | *Identifié* (adresse e-mail demandée) vs *Anonyme* |
+| **Estime de soi** (invoquée) | Échelle de Rosenberg (9 items, α = .77), dichotomisée à la médiane |
+| **Désirabilité sociale** (VD) | Marlowe-Crowne forme C (13 items, score 0–13, α = .67) |
+| **Analyses** | Tests t de Student (après Shapiro-Wilk et Levene), d de Cohen, vérification de l'âge et du sexe comme facteurs de confusion |
 
----
+## Résultats
 
-## 🛠️ Stack Technique & Méthodologie
+| Comparaison | Moyennes (ÉT) | Test | Taille d'effet |
+|---|---|---|---|
+| Anonyme vs Identifié | 4,73 (2,95) vs 6,00 (2,56) | t(58) = −1,78 ; p = .081 | d = −0,46 |
+| Estime haute vs faible | 5,32 (2,81) vs 5,40 (2,85) | t(58) = 0,11 ; p = .914 | d = 0,03 |
 
-* **Outils :** Langage **R** — packages `car`, `psych`, `effsize`.
-* **Plan expérimental :** Plan factoriel quasi-expérimental **2×2 inter-sujets** (Anonymat × Estime de soi).
-* **Instruments :**
-  * **Variable Indépendante 1 (provoquée) :** Condition d'anonymat — *Anonyme* vs *Identifié* (recueil de l'adresse e-mail).
-  * **Variable Indépendante 2 (invoquée) :** Estime de soi mesurée par l'**Échelle de Rosenberg (RSES)**, opérationnalisée par split médian.
-  * **Variable Dépendante :** Désirabilité sociale mesurée par l'**Échelle de Marlowe-Crowne (Forme C, 13 items)**.
-* **Échantillon :** $N = 60$ étudiants universitaires (âge moyen : 20,15 ans ; 65 % de femmes).
+Moyennes par cellule :
 
----
-
-## 📊 Analyses Clés & Insights
-
-### 1. Test H1 — Effet de l'Anonymat
-
-* Groupe Anonyme : $M = 4{,}73$ (ÉT = 2,80) vs Groupe Identifié : $M = 6{,}00$ (ÉT = 2,90).
-* Test t non significatif : $t(58) = -1{,}78$, $p = .081$ — mais taille d'effet **modérée** : $d = -0{,}46$.
-* Interprétation : la non-significativité s'explique probablement par un **manque de puissance statistique** (N = 60), non par une absence d'effet réel.
-
-### 2. Test H2 — Effet de l'Estime de Soi
-
-* Aucune différence significative : $t(58) = 0{,}11$, $p = .914$, $d = 0{,}03$.
-* Ce résultat corrobore la distinction théorique de Paulhus & John (1998) : l'échelle de Marlowe-Crowne mesure l'**hétéroduperie** (gestion de l'impression), indépendante du niveau d'estime de soi.
-
-### 3. Test H3 — Effet d'Interaction (Analyse Canonique)
-
-| | Estime Faible | Estime Haute |
+| | Estime faible | Estime haute |
 |---|---|---|
-| **Condition Anonyme** | $M = 4{,}95$ | $M = 4{,}30$ |
-| **Condition Identifiée** | $M = 6{,}00$ | $M = 6{,}00$ |
+| **Identifié** | 6,00 (n = 15) | 6,00 (n = 15) |
+| **Anonyme** | 4,95 (n = 20) | 4,30 (n = 10) |
 
-* Effet d'interaction détecté : **5 % > seuil de 4 %** → interaction confirmée.
-* Direction **inverse** à la prédiction : l'anonymat réduit davantage la désirabilité chez les étudiants à **forte** estime de soi (−1,70 point vs −1,05 point).
+La baisse liée à l'anonymat est plus marquée chez les participants à estime haute (−1,70 contre −1,05 point), soit l'inverse de l'hypothèse. Cette interaction a été évaluée de manière descriptive (critère du cours), sans test statistique.
 
----
+## Limites
 
-## 📂 Structure du Repository
+- Échantillon petit (N = 60) : puissance insuffisante pour détecter un effet moyen.
+- Le découpage à la médiane fait perdre de l'information et crée des cellules déséquilibrées (n = 10 à 20).
+- L'estime de soi est mesurée, pas manipulée : son effet n'est pas causal.
+- Un item de Rosenberg a été perdu (erreur de format du questionnaire).
 
-* `data/` : Données au format CSV (`RESULTAT_COMBINATION.csv`, N = 60) et figures exploratoires (PNG).
-* `script/` : Script R `analyse_estime_soi.R` (nettoyage, encodage, tests d'hypothèses, tailles d'effet).
-* `doc/` : Rapport complet (PDF) détaillant le cadre théorique, la méthodologie et la discussion.
+## Ce que je ferais autrement
 
----
+- Tester l'interaction avec un modèle linéaire, `lm(desirabilite ~ anonymat * estime)`, en gardant l'estime de soi continue.
+- Calculer a priori la taille d'échantillon nécessaire pour un effet de d ≈ 0,5.
 
-## 💡 Apprentissages
+## Reproduire l'analyse
 
-Ce projet illustre l'importance de la **taille d'effet** comme complément indispensable à la valeur p : une absence de significativité statistique ne signifie pas une absence d'effet pratique. Il démontre également l'intérêt de l'**analyse canonique des moyennes** pour explorer les effets d'interaction lorsque l'ANOVA n'est pas accessible.
+1. Ouvrir le dossier du dépôt dans RStudio (R ≥ 4.0).
+2. Installer les packages : `install.packages(c("car", "psych", "effsize"))`.
+3. Exécuter `script/analyse_estime_soi.R`.
 
----
+Pour respecter la confidentialité promise aux participants, les données réelles ne sont pas publiées. Le script tourne sur `data/donnees_simulees.csv`, qui a la même structure mais des valeurs aléatoires : les résultats obtenus diffèrent donc de ceux présentés ici. La figure et les tableaux ci-dessus proviennent des données réelles.
 
-*Réalisé par **Lê, H. T. A** et al. — Mars 2026*
+## Contenu du dépôt
+
+```
+data/      donnees_simulees.csv (données simulées, même structure)
+script/    analyse_estime_soi.R
+figures/   figures du README
+doc/       rapport complet (PDF)
+```
+
+*LE Ha Tram Anh — Université de Bordeaux, 2026*
