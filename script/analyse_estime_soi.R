@@ -18,7 +18,8 @@ library(effsize)
 # ────────────────────────────────────────────────
 # 2. Importation et renommage des colonnes
 # ────────────────────────────────────────────────
-data <- read.csv("RESULTAT_COMBINATION.csv")
+# Le script s'exécute depuis la racine du dépôt (dossier contenant data/)
+data <- read.csv("data/RESULTAT_COMBINATION.csv")
 
 noms_nets <- c(
   "condition",
@@ -90,6 +91,21 @@ table(data$sexe)
 prop.table(table(data$sexe)) * 100
 describe(data$age)
 
+# Distributions de l'âge et du score Marlowe-Crowne
+par(mfrow = c(1, 2))
+hist(data$age,
+     main = "Histogramme de l'âge",
+     xlab = "Âge",
+     col = "lightcoral",
+     border = "white")
+
+hist(data$VD1_Marlowe,
+     main = "Histogramme du score Marlowe-Crowne",
+     xlab = "Score Marlowe-Crowne",
+     col = "red",
+     border = "white")
+par(mfrow = c(1, 1))
+
 # Tests préliminaires (sexe et âge)
 data_clean <- subset(data, sexe == 1 | sexe == 2)
 data_clean$sexe <- as.factor(data_clean$sexe)
@@ -159,16 +175,3 @@ cohen.d(data$VD1_Marlowe ~ data$VI2_Estime)  # H2
 # =============================================================================
 # Fin du script - Pour reproduction complète, exécuter séquentiellement
 # =============================================================================
-
-par(mfrow = c(1, 2))
-hist(data$age,
-     main = "Histogramme de l'âge",
-     xlab = "Âge",
-     col = "lightcoral",
-     border = "white")
-
-hist(data$VD1_Marlowe,
-     main = "Histogramme du score Marlowe-Crowne",
-     xlab = "Score Marlowe-Crowne",
-     col = "red",
-     border = "white")
